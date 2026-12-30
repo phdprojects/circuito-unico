@@ -143,6 +143,31 @@ button.act{border-radius:6px;background:rgba(255,255,255,.82)}
  .agenda{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}
  .card{padding:14px}
 }
+/* Sidebar esquerda vertical + quadros à direita */
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:16px;align-items:start}
+.topbar{grid-column:1/-1}
+.progress,.stats,.tools,#panels,.reset,footer{grid-column:2;min-width:0}
+nav.tabs{grid-column:1;grid-row:2/span 7;flex-direction:column;position:sticky;top:12px;overflow:visible;padding:8px 0;margin:16px 0;background:#26313d;border:0;border-radius:8px}
+.tab{display:flex;justify-content:space-between;align-items:center;text-align:left;color:#d7e1ea;border-bottom:0;border-left:4px solid transparent;padding:15px 16px}
+.tab.on{background:#fff;color:#0877d1;border-left-color:#0877d1}
+.tab .n{margin-left:8px}
+@media(max-width:700px){
+ .wrap{grid-template-columns:122px minmax(0,1fr);column-gap:10px;padding:0 8px 70px}
+ .topbar{margin:0 -8px}
+ .tab{font-size:13px;padding:13px 10px}
+ .tab .n{min-width:18px;padding:1px 4px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ section.panel.on{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .actions{grid-template-columns:1fr 1fr 1fr}
+ button.act{font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .wrap{grid-template-columns:170px minmax(0,1fr)}
+ section.panel.on{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
