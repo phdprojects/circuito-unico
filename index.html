@@ -4,35 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel de Controlo · Gonaldo Manuel</title>
-<meta name="description" content="Painel simples para marcar, aprovar e concluir tarefas, posts, produtos e email.">
+<meta name="description" content="Dashboard simples: hoje, aprovar, feitos, produtos, email Brevo e redes. Marca, aprova e conclui sem repetir trabalho.">
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Arial,sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-text-size-adjust:100%}
-.wrap{max-width:880px;margin:auto;padding:26px 16px 54px}
-.brand{text-align:center;font-weight:700;font-size:17px}
-h1{text-align:center;font-size:clamp(34px,8vw,54px);letter-spacing:-.04em;margin:10px 0 4px;color:#3a3a3c}
-.sub{text-align:center;color:#6e6e73;margin:0 0 20px;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.stat{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:14px 10px;text-align:center}
-.stat b{display:block;font-size:28px;letter-spacing:-.03em}
+.wrap{max-width:920px;margin:auto;padding:24px 16px 110px}
+.brand{text-align:center;font-weight:700;font-size:16px}
+h1{text-align:center;font-size:clamp(32px,8vw,52px);letter-spacing:-.04em;margin:8px 0 2px;color:#3a3a3c}
+.sub{text-align:center;color:#6e6e73;margin:0 0 16px;font-size:15px}
+.progress{background:#fff;border:1px solid #e8e8ed;border-radius:22px;padding:16px 18px;margin:12px 0}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progress b{font-size:22px;letter-spacing:-.02em}
+.progress span{color:#6e6e73;font-size:14px}
+.bar{height:10px;background:#e8e8ed;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:#34c759;border-radius:999px;transition:width .5s ease}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stat{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:14px 8px;text-align:center;cursor:pointer}
+.stat b{display:block;font-size:27px;letter-spacing:-.03em}
 .stat span{color:#6e6e73;font-size:13px}
-.tools{background:#fff;border:1px solid #e8e8ed;border-radius:22px;padding:14px;margin:12px 0}
-input[type=search]{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #d2d2d7;font:inherit;font-size:16px}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;-webkit-overflow-scrolling:touch}
-.chip{flex:0 0 auto;border:1px solid #d2d2d7;background:#fff;color:#0066cc;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{background:#e8f2fe;border-color:#0071e3;font-weight:700}
+.stat:active{transform:scale(.98)}
+nav.tabs{position:sticky;top:10px;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid #e8e8ed;border-radius:999px;margin:14px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:0;background:transparent;color:#515154;border-radius:999px;padding:11px 15px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab .n{display:inline-block;min-width:21px;padding:1px 6px;margin-left:5px;border-radius:999px;background:#e8e8ed;color:#3a3a3c;font-size:12px;font-weight:700}
+.tab.on{background:#1d1d1f;color:#fff}
+.tab.on .n{background:#0071e3;color:#fff}
+.tools{margin:4px 0 6px}
+input[type=search]{width:100%;padding:13px 16px;border-radius:16px;border:1px solid #d2d2d7;background:#fff;font:inherit;font-size:16px}
+.hint{color:#86868b;font-size:13px;margin:8px 4px 0}
+section.panel{display:none}
+section.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2.sec{font-size:24px;letter-spacing:-.03em;margin:18px 2px 4px}
+p.sec{color:#6e6e73;margin:0 2px 12px;font-size:15px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.mini{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:16px}
+.mini b{display:block;font-size:26px;letter-spacing:-.03em}
+.mini span{color:#6e6e73;font-size:14px;line-height:1.45;display:block;margin-top:2px}
+.mini .tag{color:#0066cc;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .card{background:#fff;border:1px solid #e8e8ed;border-radius:22px;padding:18px;margin:12px 0}
+.card.marked{border-color:#e8a33d;box-shadow:0 0 0 1px #e8a33d inset}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .cat{color:#0066cc;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-h2{font-size:19px;margin:4px 0 6px;letter-spacing:-.02em}
+.card h3{font-size:19px;margin:4px 0 6px;letter-spacing:-.02em}
 .detail{color:#515154;line-height:1.5;margin:0;font-size:15px}
 .meta{color:#86868b;font-size:13px;margin-top:8px}
 .badge{flex:0 0 auto;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;background:#fff4e5;color:#9a5b00}
 .badge.done{background:#e6f7ec;color:#14743c}
 .badge.approved{background:#e8f2fe;color:#0066cc}
 .badge.curso{background:#f2eafd;color:#6b3fc4}
-.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
-.links a{color:#0066cc;text-decoration:none;font-size:14px;background:#f5f5f7;border-radius:999px;padding:7px 12px}
+.links{margin-top:11px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{color:#0066cc;text-decoration:none;font-size:14px;font-weight:600;background:#f5f5f7;border-radius:999px;padding:8px 13px}
+.price{font-size:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:15px}
 button.act{border-radius:14px;padding:12px 6px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;min-height:48px}
 button.act:active{transform:scale(.98)}
@@ -43,15 +67,26 @@ button.donebtn{border-color:#34c759;color:#14743c}
 button.donebtn[aria-pressed="true"]{background:#34c759;color:#fff}
 button.act:disabled{opacity:.55;cursor:default;transform:none}
 .empty{text-align:center;color:#6e6e73;padding:34px 10px}
-.reset{display:block;margin:22px auto 0;background:none;border:0;color:#0066cc;font:inherit;font-size:14px;cursor:pointer;padding:10px}
-footer{text-align:center;color:#86868b;font-size:13px;margin-top:26px;line-height:1.8}
+.agenda{display:grid;gap:10px;margin:12px 0}
+.slot{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:15px 17px}
+.slot .hora{font-size:20px;font-weight:800;letter-spacing:-.02em;min-width:64px}
+.slot p{margin:0;color:#515154;line-height:1.45;font-size:15px}
+.slot p b{color:#1d1d1f}
+.reset{display:block;margin:24px auto 0;background:none;border:0;color:#0066cc;font:inherit;font-size:14px;cursor:pointer;padding:10px}
+footer{text-align:center;color:#86868b;font-size:13px;margin-top:22px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#1d1d1f;color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
 @media(max-width:560px){
- .wrap{padding:20px 12px 44px}
+ .wrap{padding:18px 12px 100px}
  .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
  .card{padding:16px;border-radius:20px}
  .top{flex-direction:column;gap:8px}
+ .top .price{align-self:flex-start}
  .actions{gap:7px}
  button.act{font-size:14px;padding:11px 2px}
+ .tab{padding:10px 13px;font-size:14px}
+ .slot .hora{min-width:56px;font-size:18px}
 }
 </style>
 </head>
@@ -61,71 +96,104 @@ footer{text-align:center;color:#86868b;font-size:13px;margin-top:26px;line-heigh
 <h1>Painel de Controlo</h1>
 <p class="sub">Marca. Aprova. Conclui. Sem repetir trabalho.<br>Atualizado 30/12/2026</p>
 
-<section class="stats" aria-label="Resumo">
-<div class="stat"><b id="nPending">–</b><span>A aprovar</span></div>
-<div class="stat"><b id="nMarked">–</b><span>Marcados</span></div>
-<div class="stat"><b id="nDone">–</b><span>Concluídos</span></div>
-<div class="stat"><b id="nPct">–</b><span>Progresso</span></div>
+<div class="progress" aria-label="Progresso geral">
+<div class="row"><b id="pct">–</b><span id="pctTxt">a calcular…</span></div>
+<div class="bar"><i id="barFill"></i></div>
+</div>
+
+<section class="stats" aria-label="Resumo rápido">
+<div class="stat" data-go="aprovar"><b id="nPending">–</b><span>A aprovar</span></div>
+<div class="stat" data-go="aprovar"><b id="nMarked">–</b><span>Marcados ★</span></div>
+<div class="stat" data-go="feitos"><b id="nDone">–</b><span>Feitos</span></div>
+<div class="stat" data-go="produtos"><b id="nProd">–</b><span>Produtos</span></div>
 </section>
 
-<section class="tools">
-<input type="search" id="q" placeholder="Procurar tarefa, post ou produto…" aria-label="Procurar">
-<div class="filters" id="filters"></div>
-</section>
+<nav class="tabs" id="tabs" aria-label="Abas do painel"></nav>
 
-<main id="list"></main>
+<div class="tools">
+<input type="search" id="q" placeholder="Procurar nesta aba…" aria-label="Procurar nesta aba">
+<p class="hint" id="hint"></p>
+</div>
+
+<main id="panels"></main>
+
 <button class="reset" id="reset" type="button">Repor marcações guardadas neste telemóvel</button>
 <footer>Dados. Modelo. Decisão.<br>As marcações ficam guardadas neste aparelho. Nada publica daqui sem aprovação do texto e imagem exatos.</footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
-/* estado inicial: done = já concluído | curso = em curso | pending = a aprovar/decidir */
+/* Cada item vive numa só aba: sem repetição.
+   tab: aprovar | feitos | produtos | email | redes
+   status inicial: done = já concluído | curso = em curso | pending = a aprovar/decidir */
 const ITEMS=[
-{id:"pub-painel",cat:"Painel",status:"pending",date:"30/12/2026",title:"Publicar este painel atualizado",detail:"Versão simples pronta. Falta só publicar e confirmar no telemóvel."},
-{id:"comentarios-5",cat:"Redes",status:"pending",date:"30/12/2026",title:"Aprovar 5 comentários de valor",detail:"Comentários curtos com dados, preparados na monitorização de hoje. Nada publicado."},
-{id:"rascunhos-11",cat:"Prospeção",status:"pending",date:"29/12/2026",title:"Decidir 11 rascunhos a agências",detail:"Casos em Lisboa, Porto, Funchal e Ponta Delgada, desvio médio de 46,1% face à mediana INE. Nada enviado."},
-{id:"links-comentarios",cat:"Redes",status:"curso",date:"30/12/2026",title:"Links antigos passam para comentários",detail:"LinkedIn empresa, Facebook, Instagram e posts de venda MSc. Bloqueado no LinkedIn por login errado, 0 posts alterados."},
-{id:"ig-sqlpyspark",cat:"Redes",status:"pending",date:"29/12/2026",title:"Post SQL e PySpark no Instagram de dados",detail:"Capa e descrição limpas, sem etiqueta. Facebook já feito, Instagram falta."},
-{id:"google-video",cat:"Google",status:"pending",date:"30/12/2026",title:"Videochamada de verificação Google",detail:"Adiada para outro dia por causa da viagem. Levar seguro, MacBook, iMac e chave do carro."},
-{id:"hotel-madrid",cat:"Viagem",status:"pending",date:"30/12/2026",title:"Decidir hotel em Madrid",detail:"31 dez a 2 jan, 2 noites, casal e criança de 5 anos. Sem reserva feita."},
-{id:"betclic",cat:"Conta",status:"curso",date:"30/12/2026",title:"Validação de identidade Betclic",detail:"Documento em verificação adicional. Sem depósito e sem aposta."},
-{id:"cartao-visita",cat:"Marca",status:"pending",date:"29/12/2026",title:"Ver cartão de visita corrigido",detail:"Frente sem curva e verso com QR, sem a linha de serviços. Nada impresso."},
-{id:"brevo-campanhas-icones",cat:"Email",status:"pending",date:"30/12/2026",title:"Ícones sociais nas campanhas Brevo agendadas",detail:"Modelos de automação já têm ícones. Decidir se as 4 campanhas de quarta também levam."},
-{id:"cmvm",cat:"Registo",status:"curso",date:"30/12/2026",title:"Registo profissional em conclusão",detail:"Taxa inicial paga e seguro ativo. Não afirmar registo concluído até confirmar."},
-{id:"ist",cat:"Doutoramento",status:"curso",date:"29/12/2026",title:"Lista de admitidos IST",detail:"Lista ainda não publicada. Candidaturas da 2.ª fase até 10/01/2027."},
+/* ---------- APROVAR: decisões pendentes ---------- */
+{id:"pub-painel",tab:"aprovar",cat:"Painel",status:"pending",date:"30/12/2026",title:"Publicar este painel atualizado",detail:"Versão em abas pronta. Falta só publicar e confirmar no telemóvel."},
+{id:"comentarios-5",tab:"aprovar",cat:"Redes",status:"pending",date:"30/12/2026",title:"Aprovar 5 comentários de valor",detail:"Comentários curtos com dados, preparados na monitorização de hoje. Nada publicado."},
+{id:"rascunhos-11",tab:"aprovar",cat:"Prospeção",status:"pending",date:"29/12/2026",title:"Decidir 11 rascunhos a agências",detail:"Casos em Lisboa, Porto, Funchal e Ponta Delgada, desvio médio de 46,1% face à mediana INE. Nada enviado."},
+{id:"links-comentarios",tab:"aprovar",cat:"Redes",status:"curso",date:"30/12/2026",title:"Links antigos passam para comentários",detail:"LinkedIn empresa, Facebook, Instagram e posts de venda MSc. Bloqueado no LinkedIn por login errado, 0 posts alterados."},
+{id:"ig-sqlpyspark",tab:"aprovar",cat:"Redes",status:"pending",date:"29/12/2026",title:"Post SQL e PySpark no Instagram de dados",detail:"Capa e descrição limpas, sem etiqueta. Facebook já feito, Instagram falta."},
+{id:"google-video",tab:"aprovar",cat:"Google",status:"pending",date:"30/12/2026",title:"Videochamada de verificação Google",detail:"Adiada para outro dia por causa da viagem. Levar seguro, MacBook, iMac e chave do carro."},
+{id:"hotel-madrid",tab:"aprovar",cat:"Viagem",status:"pending",date:"30/12/2026",title:"Decidir hotel em Madrid",detail:"31 dez a 2 jan, 2 noites, casal e criança de 5 anos. Sem reserva feita."},
+{id:"betclic",tab:"aprovar",cat:"Conta",status:"curso",date:"30/12/2026",title:"Validação de identidade Betclic",detail:"Documento em verificação adicional. Sem depósito e sem aposta."},
+{id:"cartao-visita",tab:"aprovar",cat:"Marca",status:"pending",date:"29/12/2026",title:"Ver cartão de visita corrigido",detail:"Frente sem curva e verso com QR, sem a linha de serviços. Nada impresso."},
+{id:"brevo-campanhas-icones",tab:"aprovar",cat:"Email",status:"pending",date:"30/12/2026",title:"Ícones sociais nas campanhas Brevo agendadas",detail:"Modelos de automação já têm ícones. Decidir se as 4 campanhas de quarta também levam."},
+{id:"cmvm",tab:"aprovar",cat:"Registo",status:"curso",date:"30/12/2026",title:"Registo profissional em conclusão",detail:"Taxa inicial paga e seguro ativo. Não afirmar registo concluído até confirmar."},
+{id:"ist",tab:"aprovar",cat:"Doutoramento",status:"curso",date:"29/12/2026",title:"Lista de admitidos IST",detail:"Lista ainda não publicada. Candidaturas da 2.ª fase até 10/01/2027."},
 
-{id:"post-ine-ig",cat:"Post feito",status:"done",date:"30/12/2026",title:"Instagram: avaliação bancária novembro",detail:"Banco financia menos. Casa de 100 m² perde 2.500 € de avaliação. Palavra PREÇO no comentário.",links:[["Instagram","https://www.instagram.com/phdprojectos/"]]},
-{id:"post-ine-li",cat:"Post feito",status:"done",date:"30/12/2026",title:"LinkedIn empresa: avaliação bancária novembro",detail:"2.282 para 2.257 €/m², menos 1,1% no mês e mais 9,6% no ano. Link no primeiro comentário.",links:[["LinkedIn","https://www.linkedin.com/feed/update/urn:li:share:7543855612787331072/"]]},
-{id:"post-databricks",cat:"Post feito",status:"done",date:"30/12/2026",title:"LinkedIn MSc: guia Databricks gratuito",detail:"PDF de 11 páginas estilo Jupyter, margens corrigidas e versão antiga removida só depois da nova no ar.",links:[["LinkedIn","https://www.linkedin.com/feed/update/urn:li:activity:7543839043311099905/"]]},
-{id:"brevo-icones",cat:"Email feito",status:"done",date:"30/12/2026",title:"Rodapé Brevo com ícones sociais",detail:"LinkedIn, Instagram e X nos modelos 9 a 12, sem botão de inscrição. Email de teste enviado."},
-{id:"brevo-automacao",cat:"Email feito",status:"done",date:"29/12/2026",title:"Automação Brevo ativa",detail:"Boas-vindas com PDF, depois Estatística, PyTorch e MLOps. Lista limpa com 43 leitores."},
-{id:"brevo-campanhas",cat:"Email feito",status:"done",date:"29/12/2026",title:"4 campanhas Brevo agendadas",detail:"Quartas às 11:10, três produtos por email, primeira a 30/12."},
-{id:"pagina-github",cat:"Página feita",status:"done",date:"29/12/2026",title:"Página de avaliação publicada",detail:"Estilo cartão, gráfico dinâmico, zonas e inscrição com 43 leitores reais.",links:[["Abrir página","https://phdprojects.github.io/gonaldo-perito-avaliador-imoveis/"]]},
-{id:"search-console",cat:"Google feito",status:"done",date:"29/12/2026",title:"Search Console validado",detail:"Propriedade confirmada, sitemap submetido e indexação pedida. Ainda não é garantia de ranking."},
-{id:"fb-saber-mais",cat:"Facebook feito",status:"done",date:"29/12/2026",title:"Botão Saber mais no Facebook",detail:"Botão gratuito da página verificado na vista pública, a apontar para a página de avaliação.",links:[["Facebook","https://www.facebook.com/profile.php?id=100063896951846"]]},
-{id:"manychat-preco",cat:"Automação feita",status:"done",date:"28/12/2026",title:"ManyChat PREÇO entrega PDF direto",detail:"Comentário com a palavra, seguir primeiro e PDF de 7 sinais abre direto, sem passar pelo Facebook."},
-{id:"manychat-dados",cat:"Automação feita",status:"done",date:"25/12/2026",title:"ManyChat SQL e PYTHON ativos",detail:"PDFs de 7 queries SQL e 5 tarefas Python entregues por comentário nos reels de dados."},
-{id:"comentarios-heranca",cat:"Comentários feitos",status:"done",date:"29/12/2026",title:"4 comentários sobre heranças publicados",detail:"Publicados e verificados na conta de avaliação, curtos e com dados, sem seguir ninguém."},
-{id:"respostas-bianca",cat:"Lead feito",status:"done",date:"29/12/2026",title:"Respostas a lead nas duas contas",detail:"Pergunta se conseguiu abrir o PDF e as 7 queries. A aguardar resposta dela."},
-{id:"monitorizacao-3012",cat:"Controlo feito",status:"done",date:"30/12/2026",title:"Monitorização de redes e vendas",detail:"Sem leads novos. Vendas confirmadas: Hotmart 0 e Gumroad 0 no período verificado."},
+/* ---------- FEITOS: posts e trabalho concluído ---------- */
+{id:"post-ine-ig",tab:"feitos",cat:"Post feito",status:"done",date:"30/12/2026",title:"Instagram: avaliação bancária novembro",detail:"Banco financia menos. Casa de 100 m² perde 2.500 € de avaliação. Palavra PREÇO no comentário.",links:[["Instagram","https://www.instagram.com/phdprojectos/"]]},
+{id:"post-ine-li",tab:"feitos",cat:"Post feito",status:"done",date:"30/12/2026",title:"LinkedIn empresa: avaliação bancária novembro",detail:"2.282 para 2.257 €/m², menos 1,1% no mês e mais 9,6% no ano. Link no primeiro comentário.",links:[["LinkedIn","https://www.linkedin.com/feed/update/urn:li:share:7543855612787331072/"]]},
+{id:"post-databricks",tab:"feitos",cat:"Post feito",status:"done",date:"30/12/2026",title:"LinkedIn MSc: guia Databricks gratuito",detail:"PDF de 11 páginas estilo Jupyter, margens corrigidas e versão antiga removida só depois da nova no ar.",links:[["LinkedIn","https://www.linkedin.com/feed/update/urn:li:activity:7543839043311099905/"]]},
+{id:"pagina-github",tab:"feitos",cat:"Página feita",status:"done",date:"29/12/2026",title:"Página de avaliação publicada",detail:"Estilo cartão, gráfico dinâmico, zonas e inscrição com 43 leitores reais.",links:[["Abrir página","https://phdprojects.github.io/gonaldo-perito-avaliador-imoveis/"]]},
+{id:"search-console",tab:"feitos",cat:"Google feito",status:"done",date:"29/12/2026",title:"Search Console validado",detail:"Propriedade confirmada, sitemap submetido e indexação pedida. Ainda não é garantia de ranking."},
+{id:"comentarios-heranca",tab:"feitos",cat:"Comentários feitos",status:"done",date:"29/12/2026",title:"4 comentários sobre heranças publicados",detail:"Publicados e verificados na conta de avaliação, curtos e com dados, sem seguir ninguém."},
+{id:"respostas-bianca",tab:"feitos",cat:"Lead feito",status:"done",date:"29/12/2026",title:"Respostas a lead nas duas contas",detail:"Pergunta se conseguiu abrir o PDF e as 7 queries. A aguardar resposta dela."},
+{id:"monitorizacao-3012",tab:"feitos",cat:"Controlo feito",status:"done",date:"30/12/2026",title:"Monitorização de redes e vendas",detail:"Sem leads novos. Vendas confirmadas: Hotmart 0 e Gumroad 0 no período verificado."},
 
-{id:"prod-preco-certo",cat:"Produto",status:"done",date:"24/12/2026",title:"Preço Certo Antes de Anunciar",detail:"Excel e checklist. Hotmart 15,79 € e Gumroad 14,90 €, afiliados 40%.",links:[["Hotmart","https://go.hotmart.com/Q109174110V"],["Gumroad","https://gonaldomike.gumroad.com/l/xwqld"]]},
-{id:"prod-python",cat:"Produto",status:"done",date:"25/12/2026",title:"Python Dados",detail:"Guia de 66 páginas com datasets e código testado. 14,90 € nas duas plataformas.",links:[["Hotmart","https://go.hotmart.com/M109178096X"],["Gumroad","https://gonaldomike.gumroad.com/l/python-dados"]]},
-{id:"prod-sql-zero",cat:"Produto",status:"done",date:"25/12/2026",title:"SQL do Zero",detail:"100 páginas, 81 lições e 40 exercícios. 14,90 € nas duas plataformas.",links:[["Gumroad","https://gonaldomike.gumroad.com/l/sql-do-zero"]]},
-{id:"prod-detetor",cat:"Produto",status:"done",date:"25/12/2026",title:"Detetor de Erros Excel",detail:"Template de 500 linhas com alertas e vídeo guia. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/A109187331L"],["Gumroad","https://gonaldomike.gumroad.com/l/detetor-erros-excel"]]},
-{id:"prod-pytorch",cat:"Produto",status:"done",date:"28/12/2026",title:"PyTorch: Dados Tabulares e Risco",detail:"Guia de 78 páginas, ROC AUC 0,8049 no German Credit. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/Y109258494F"],["Gumroad","https://gonaldomike.gumroad.com/l/pytorch-dados-tabulares-risco"]]},
-{id:"prod-mlops",cat:"Produto",status:"done",date:"29/12/2026",title:"MLOps: Modelo de Risco em Produção",detail:"Guia de 83 páginas com MLflow, Airflow e drift. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/D109260422X"],["Gumroad","https://gonaldomike.gumroad.com/l/mlops-modelo-risco-producao"]]},
-{id:"prod-estatistica",cat:"Produto",status:"done",date:"29/12/2026",title:"Estatística, Decisão e Incerteza com Python",detail:"Guia de 90 páginas com intervalos credíveis e bootstrap. 24,91 €.",links:[["Hotmart","https://go.hotmart.com/Q109262304J"],["Gumroad","https://gonaldomike.gumroad.com/l/estatistica-decisao-incerteza-python"]]},
-{id:"prod-sql-pyspark",cat:"Produto",status:"done",date:"29/12/2026",title:"SQL e PySpark: risco de crédito em Databricks",detail:"Guia de 91 páginas e datasets de 6.000 linhas. 24,91 €. Post no Facebook feito.",links:[["Hotmart","https://go.hotmart.com/K109265105X"],["Gumroad","https://gonaldomike.gumroad.com/l/sql-pyspark-risco-databricks"]]}
+/* ---------- PRODUTOS: nomes, preço e links ---------- */
+{id:"prod-preco-certo",tab:"produtos",cat:"Produto",status:"done",date:"24/12/2026",price:"15,79 €",title:"Preço Certo Antes de Anunciar",detail:"Excel e checklist. Hotmart 15,79 € e Gumroad 14,90 €, afiliados 40%.",links:[["Hotmart","https://go.hotmart.com/Q109174110V"],["Gumroad","https://gonaldomike.gumroad.com/l/xwqld"]]},
+{id:"prod-python",tab:"produtos",cat:"Produto",status:"done",date:"25/12/2026",price:"14,90 €",title:"Python Dados",detail:"Guia de 66 páginas com datasets e código testado. 14,90 € nas duas plataformas.",links:[["Hotmart","https://go.hotmart.com/M109178096X"],["Gumroad","https://gonaldomike.gumroad.com/l/python-dados"]]},
+{id:"prod-sql-zero",tab:"produtos",cat:"Produto",status:"done",date:"25/12/2026",price:"14,90 €",title:"SQL do Zero",detail:"100 páginas, 81 lições e 40 exercícios. 14,90 € nas duas plataformas.",links:[["Gumroad","https://gonaldomike.gumroad.com/l/sql-do-zero"]]},
+{id:"prod-detetor",tab:"produtos",cat:"Produto",status:"done",date:"25/12/2026",price:"19,91 €",title:"Detetor de Erros Excel",detail:"Template de 500 linhas com alertas e vídeo guia. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/A109187331L"],["Gumroad","https://gonaldomike.gumroad.com/l/detetor-erros-excel"]]},
+{id:"prod-pytorch",tab:"produtos",cat:"Produto",status:"done",date:"28/12/2026",price:"19,91 €",title:"PyTorch: Dados Tabulares e Risco",detail:"Guia de 78 páginas, ROC AUC 0,8049 no German Credit. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/Y109258494F"],["Gumroad","https://gonaldomike.gumroad.com/l/pytorch-dados-tabulares-risco"]]},
+{id:"prod-mlops",tab:"produtos",cat:"Produto",status:"done",date:"29/12/2026",price:"19,91 €",title:"MLOps: Modelo de Risco em Produção",detail:"Guia de 83 páginas com MLflow, Airflow e drift. 19,91 €.",links:[["Hotmart","https://go.hotmart.com/D109260422X"],["Gumroad","https://gonaldomike.gumroad.com/l/mlops-modelo-risco-producao"]]},
+{id:"prod-estatistica",tab:"produtos",cat:"Produto",status:"done",date:"29/12/2026",price:"24,91 €",title:"Estatística, Decisão e Incerteza com Python",detail:"Guia de 90 páginas com intervalos credíveis e bootstrap. 24,91 €.",links:[["Hotmart","https://go.hotmart.com/Q109262304J"],["Gumroad","https://gonaldomike.gumroad.com/l/estatistica-decisao-incerteza-python"]]},
+{id:"prod-sql-pyspark",tab:"produtos",cat:"Produto",status:"done",date:"29/12/2026",price:"24,91 €",title:"SQL e PySpark: risco de crédito em Databricks",detail:"Guia de 91 páginas e datasets de 6.000 linhas. 24,91 €. Post no Facebook feito.",links:[["Hotmart","https://go.hotmart.com/K109265105X"],["Gumroad","https://gonaldomike.gumroad.com/l/sql-pyspark-risco-databricks"]]},
+
+/* ---------- EMAIL BREVO ---------- */
+{id:"brevo-lista",tab:"email",cat:"Brevo",status:"done",date:"29/12/2026",title:"Lista limpa: 43 leitores",detail:"Inválidos e cancelamentos removidos, sem duplicados. Número real, sem inflacionar.",links:[["Inscrição","https://phdprojects.github.io/gonaldo-perito-avaliador-imoveis/#inscrever"]]},
+{id:"brevo-automacao",tab:"email",cat:"Brevo",status:"done",date:"29/12/2026",title:"Automação ativa",detail:"Boas-vindas com PDF 7 sinais, depois Estatística, PyTorch e MLOps."},
+{id:"brevo-campanhas",tab:"email",cat:"Brevo",status:"done",date:"29/12/2026",title:"4 campanhas agendadas",detail:"Quartas às 11:10, três produtos por email. Primeira hoje, 30/12."},
+{id:"brevo-icones",tab:"email",cat:"Brevo",status:"done",date:"30/12/2026",title:"Rodapé com ícones sociais",detail:"LinkedIn, Instagram e X nos modelos 9 a 12, sem botão de inscrição. Email de teste enviado."},
+{id:"brevo-metricas",tab:"email",cat:"Brevo",status:"done",date:"29/12/2026",title:"Aberturas 37,2% · cliques 7,0%",detail:"Boas-vindas: 43 entregues, 16 aberturas e 3 cliques de 1 pessoa. Medir compra, não só abertura."},
+
+/* ---------- REDES ---------- */
+{id:"rede-ig-avaliacao",tab:"redes",cat:"Instagram",status:"done",date:"30/12/2026",title:"@phdprojectos · avaliação",detail:"Conta pública de avaliação, Lisboa, Porto, Madeira e Açores. ManyChat PREÇO entrega o PDF direto.",links:[["Abrir","https://www.instagram.com/phdprojectos/"]]},
+{id:"rede-ig-dados",tab:"redes",cat:"Instagram",status:"done",date:"25/12/2026",title:"@gonaldophd · dados",detail:"Só dados: Python, SQL, Databricks. ManyChat SQL e PYTHON ativos nos reels.",links:[["Abrir","https://www.instagram.com/gonaldophd/"]]},
+{id:"rede-li-empresa",tab:"redes",cat:"LinkedIn",status:"done",date:"30/12/2026",title:"Empresa Gonaldo Manuel Perito",detail:"Só avaliação. Post INE publicado com link no primeiro comentário.",links:[["Abrir","https://www.linkedin.com/company/gonaldo-manuel-perito/"]]},
+{id:"rede-li-msc",tab:"redes",cat:"LinkedIn",status:"done",date:"30/12/2026",title:"Gonaldo Manuel, MSc. · dados",detail:"Só dados, mais em inglês. Guia Databricks gratuito publicado e corrigido.",links:[["Abrir","https://www.linkedin.com/in/gonaldomanuel/"]]},
+{id:"rede-fb",tab:"redes",cat:"Facebook",status:"done",date:"29/12/2026",title:"Página oficial",detail:"Botão Saber mais gratuito verificado na vista pública, a apontar para a página de avaliação.",links:[["Abrir","https://www.facebook.com/profile.php?id=100063896951846"]]},
+{id:"rede-x-linktree",tab:"redes",cat:"X · Linktree",status:"done",date:"29/12/2026",title:"@gonaldophd no X e Linktree",detail:"Linktree com produtos no topo e avaliação nos Serviços, preços visíveis.",links:[["X","https://x.com/gonaldophd"],["Linktree","https://linktr.ee/gonaldomanuel"]]}
 ];
 
-const KEY="painel-controlo-v1";
+const TABS=[
+{id:"hoje",label:"Hoje",title:"Hoje",desc:"O dia num ecrã: agenda, números e próxima ação. Sem repetir os cartões das outras abas."},
+{id:"aprovar",label:"Aprovar",title:"A aprovar",desc:"Decisões pendentes. Marca o urgente, aprova o que avança, marca feito quando fechar."},
+{id:"feitos",label:"Feitos",title:"Feitos",desc:"Posts e trabalho já concluídos e verificados. Não voltar a fazer."},
+{id:"produtos",label:"Produtos",title:"Produtos",desc:"Os 8 produtos pelo nome, com preço e links Hotmart e Gumroad. Afiliados 40%."},
+{id:"email",label:"Email Brevo",title:"Email Brevo",desc:"Lista, automação, campanhas e métricas reais da newsletter."},
+{id:"redes",label:"Redes",title:"Redes",desc:"Cada conta no seu papel: avaliação separada de dados."}
+];
+
+const KEY="painel-controlo-v2";
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
-let filter="Todos",query="";
-const FILTERS=["Todos","A aprovar","Marcados","Em curso","Concluídos","Produtos","Email","Redes"];
-const list=document.getElementById("list"),filters=document.getElementById("filters");
+let tab="hoje",query="";
+const hashTab=(location.hash||"").replace("#","");
+if(TABS.some(t=>t.id===hashTab))tab=hashTab;
+const tabsEl=document.getElementById("tabs"),panelsEl=document.getElementById("panels"),hint=document.getElementById("hint");
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function st(item){return state[item.id]||{}}
@@ -137,68 +205,129 @@ function badge(item){
  if(item.status==="curso")return["Em curso","curso"];
  return["A aprovar",""];
 }
-function matches(item){
- const q=query.trim().toLowerCase();
- if(q&&!(item.title+" "+item.detail+" "+item.cat).toLowerCase().includes(q))return false;
- if(filter==="Todos")return true;
- if(filter==="A aprovar")return!isDone(item)&&!isApproved(item);
- if(filter==="Marcados")return!!st(item).marked;
- if(filter==="Em curso")return item.status==="curso"&&!isDone(item);
- if(filter==="Concluídos")return isDone(item);
- if(filter==="Produtos")return item.cat==="Produto";
- if(filter==="Email")return item.cat.indexOf("Email")===0;
- if(filter==="Redes")return item.cat==="Redes"||item.cat.indexOf("Post")===0||item.cat.indexOf("Comentários")===0||item.cat.indexOf("Facebook")===0;
- return true;
+function tabItems(id){return ITEMS.filter(i=>i.tab===id)}
+function tabCount(id){
+ if(id==="hoje")return tabItems("aprovar").filter(i=>!isDone(i)&&!isApproved(i)).length;
+ if(id==="aprovar")return tabItems(id).filter(i=>!isDone(i)).length;
+ return tabItems(id).length;
 }
-function counts(){
- const done=ITEMS.filter(isDone).length;
- document.getElementById("nPending").textContent=ITEMS.filter(i=>!isDone(i)&&!isApproved(i)).length;
- document.getElementById("nMarked").textContent=ITEMS.filter(i=>st(i).marked).length;
- document.getElementById("nDone").textContent=done;
- document.getElementById("nPct").textContent=Math.round(done/ITEMS.length*100)+"%";
+let toastTimer=null;
+function toast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
 }
 function act(item,field){
  state[item.id]=Object.assign({},st(item));
  state[item.id][field]=!state[item.id][field];
  state[item.id].at=new Date().toISOString();
  save();render();
+ if(field==="marked")toast(state[item.id].marked?"★ Marcado: "+item.title:"Marca removida");
+ if(field==="approved")toast(state[item.id].approved?"✓ Aprovado: "+item.title:"Aprovação removida");
+ if(field==="done")toast(state[item.id].done?"✓ Feito: "+item.title:"Voltou a pendente");
+}
+function matches(item){
+ const q=query.trim().toLowerCase();
+ return !q||(item.title+" "+item.detail+" "+item.cat).toLowerCase().includes(q);
+}
+function cardEl(item){
+ const s=st(item),done=isDone(item),bd=badge(item);
+ const card=document.createElement("article");
+ card.className="card"+(s.marked?" marked":"");
+ const links=(item.links||[]).map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join("");
+ const right=item.price?'<div class="price">'+item.price+'</div>':'<span class="badge '+bd[1]+'">'+bd[0]+'</span>';
+ card.innerHTML=
+  '<div class="top"><div><div class="cat">'+item.cat+'</div><h3>'+item.title+'</h3></div>'+right+'</div>'+
+  '<p class="detail">'+item.detail+'</p>'+
+  '<div class="meta">'+item.date+(item.price?' · '+bd[0]:'')+(s.at?' · mexido neste aparelho':'')+'</div>'+
+  (links?'<div class="links">'+links+'</div>':"")+
+  '<div class="actions">'+
+  '<button type="button" class="act mark" aria-pressed="'+!!s.marked+'">'+(s.marked?"★ Marcado":"☆ Marcar")+'</button>'+
+  '<button type="button" class="act approve" aria-pressed="'+!!s.approved+'"'+(done?" disabled":"")+'>'+(s.approved?"✓ Aprovado":"Aprovar")+'</button>'+
+  '<button type="button" class="act donebtn" aria-pressed="'+done+'"'+(item.status==="done"?" disabled":"")+'>'+(done?"✓ Feito":"Feito")+'</button>'+
+  '</div>';
+ const btns=card.querySelectorAll("button.act");
+ btns[0].onclick=()=>act(item,"marked");
+ btns[1].onclick=()=>act(item,"approved");
+ btns[2].onclick=()=>act(item,"done");
+ return card;
+}
+function hojeHTML(){
+ const pend=tabItems("aprovar").filter(i=>!isDone(i)&&!isApproved(i));
+ const marked=ITEMS.filter(i=>st(i).marked&&!isDone(i));
+ const next=marked.length?marked[0]:(pend[0]||null);
+ return '<div class="agenda">'+
+  '<div class="slot"><div class="hora">11:10</div><p><b>Primeira campanha Brevo</b> sai sozinha para os 43 leitores.</p></div>'+
+  '<div class="slot"><div class="hora">17:00</div><p><b>Saída Lisboa para Madrid</b> no Tesla. Hotel ainda por decidir com a esposa.</p></div>'+
+  '<div class="slot"><div class="hora">Hoje</div><p><b>Google adiado</b> para outro dia. Preparar a viagem primeiro.</p></div>'+
+  '</div>'+
+  '<div class="grid">'+
+  '<div class="mini"><span class="tag">A aprovar</span><b>'+pend.length+'</b><span>decisões à espera na aba Aprovar</span></div>'+
+  '<div class="mini"><span class="tag">Marcados ★</span><b>'+marked.length+'</b><span>prioridade escolhida por ti</span></div>'+
+  '<div class="mini"><span class="tag">Leitores Brevo</span><b>43</b><span>número real da lista limpa</span></div>'+
+  '<div class="mini"><span class="tag">Vendas</span><b>0</b><span>confirmadas Hotmart e Gumroad</span></div>'+
+  '<div class="mini"><span class="tag">INE novembro</span><b>2.257 €/m²</b><span>avaliação bancária, menos 1,1% no mês</span></div>'+
+  '<div class="mini"><span class="tag">Produtos</span><b>8</b><span>publicados, afiliados 40%</span></div>'+
+  '</div>'+
+  (next?'<div class="card"><div class="cat">Próxima ação</div><h3>'+next.title+'</h3><p class="detail">'+next.detail+'</p><div class="links"><a href="#" data-go="aprovar">Abrir na aba Aprovar</a></div></div>'
+       :'<div class="card empty">Nada pendente. Dia limpo.</div>');
 }
 function render(){
- counts();
- filters.innerHTML="";
- FILTERS.forEach(f=>{
+ /* progresso e resumo */
+ const done=ITEMS.filter(isDone).length;
+ const pct=Math.round(done/ITEMS.length*100);
+ document.getElementById("pct").textContent=pct+"% concluído";
+ document.getElementById("pctTxt").textContent=done+" de "+ITEMS.length+" itens fechados";
+ document.getElementById("barFill").style.width=pct+"%";
+ document.getElementById("nPending").textContent=tabItems("aprovar").filter(i=>!isDone(i)&&!isApproved(i)).length;
+ document.getElementById("nMarked").textContent=ITEMS.filter(i=>st(i).marked).length;
+ document.getElementById("nDone").textContent=done;
+ document.getElementById("nProd").textContent=tabItems("produtos").length;
+
+ /* abas */
+ tabsEl.innerHTML="";
+ TABS.forEach(t=>{
   const b=document.createElement("button");
-  b.type="button";b.className="chip"+(f===filter?" on":"");b.textContent=f;
-  b.onclick=()=>{filter=f;render()};
-  filters.appendChild(b);
+  b.type="button";b.className="tab"+(t.id===tab?" on":"");
+  b.setAttribute("aria-pressed",t.id===tab?"true":"false");
+  b.innerHTML=t.label+'<span class="n">'+tabCount(t.id)+'</span>';
+  b.onclick=()=>{tab=t.id;query="";document.getElementById("q").value="";history.replaceState(null,"","#"+t.id);render();
+   tabsEl.querySelector(".tab.on").scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});};
+  tabsEl.appendChild(b);
  });
- const items=ITEMS.filter(matches);
- list.innerHTML="";
- if(!items.length){list.innerHTML='<div class="card empty">Nada aqui com este filtro.</div>';return}
- items.forEach(item=>{
-  const s=st(item),done=isDone(item),bd=badge(item);
-  const card=document.createElement("article");card.className="card";
-  const links=(item.links||[]).map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join("");
-  card.innerHTML=
-   '<div class="top"><div><div class="cat">'+item.cat+'</div><h2>'+item.title+'</h2></div>'+
-   '<span class="badge '+bd[1]+'">'+bd[0]+'</span></div>'+
-   '<p class="detail">'+item.detail+'</p>'+
-   '<div class="meta">'+item.date+(s.at?' · marcado neste aparelho':'')+'</div>'+
-   (links?'<div class="links">'+links+'</div>':"")+
-   '<div class="actions">'+
-   '<button type="button" class="act mark" aria-pressed="'+!!s.marked+'">'+(s.marked?"★ Marcado":"☆ Marcar")+'</button>'+
-   '<button type="button" class="act approve" aria-pressed="'+!!s.approved+'"'+(done?" disabled":"")+'>'+(s.approved?"✓ Aprovado":"Aprovar")+'</button>'+
-   '<button type="button" class="act donebtn" aria-pressed="'+done+'"'+(item.status==="done"?" disabled":"")+'>'+(done?"✓ Feito":"Feito")+'</button>'+
-   '</div>';
-  const btns=card.querySelectorAll("button.act");
-  btns[0].onclick=()=>act(item,"marked");
-  btns[1].onclick=()=>act(item,"approved");
-  btns[2].onclick=()=>act(item,"done");
-  list.appendChild(card);
+
+ /* painel ativo */
+ const cur=TABS.find(t=>t.id===tab);
+ panelsEl.innerHTML="";
+ const sec=document.createElement("section");
+ sec.className="panel on";
+ sec.innerHTML='<h2 class="sec">'+cur.title+'</h2><p class="sec">'+cur.desc+'</p>';
+ if(tab==="hoje"){
+  hint.textContent="Toca nos números de cima para saltar para a aba certa.";
+  const div=document.createElement("div");div.innerHTML=hojeHTML();sec.appendChild(div);
+ }else{
+  let items=tabItems(tab).filter(matches);
+  /* marcados primeiro, depois pendentes, feitos no fim */
+  items.sort((a,b)=>{
+   const rank=i=>(st(i).marked&&!isDone(i)?0:(isDone(i)?2:1));
+   return rank(a)-rank(b);
+  });
+  hint.textContent=items.length+" item(ns) nesta aba · ★ marcados sobem para o topo.";
+  if(!items.length){
+   const e=document.createElement("div");e.className="card empty";
+   e.textContent="Nada aqui com esta procura.";sec.appendChild(e);
+  }
+  items.forEach(i=>sec.appendChild(cardEl(i)));
+ }
+ panelsEl.appendChild(sec);
+ panelsEl.querySelectorAll("[data-go]").forEach(a=>{
+  a.onclick=e=>{e.preventDefault();tab=a.getAttribute("data-go");render();window.scrollTo({top:0,behavior:"smooth"})};
  });
 }
+document.querySelectorAll(".stat[data-go]").forEach(el=>{
+ el.onclick=()=>{tab=el.getAttribute("data-go");query="";document.getElementById("q").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
+});
 document.getElementById("q").addEventListener("input",e=>{query=e.target.value;render()});
-document.getElementById("reset").onclick=()=>{state={};save();render()};
+document.getElementById("reset").onclick=()=>{state={};save();render();toast("Marcações repostas")};
 render();
 </script>
 </body>
