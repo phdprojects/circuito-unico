@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Painel</title>
+<title>Comando</title>
 <meta name="description" content="Dashboard simples: hoje, aprovar, feitos, produtos, email Brevo e redes. Marca, aprova e conclui sem repetir trabalho.">
 <style>
 *{box-sizing:border-box}
@@ -173,7 +173,7 @@ nav.tabs{grid-column:1;grid-row:2/span 7;flex-direction:column;position:sticky;t
 <body>
 <div class="wrap">
 <header class="topbar"><div class="brand">&lt;/&gt; Gonaldo Manuel</div>
-<h1>Painel</h1>
+<h1>Comando</h1>
 <p class="sub">Marca. Aprova. Conclui. Sem repetir trabalho. <br>Atualizado 30/12/2026</p></header>
 
 <div class="progress" aria-label="Progresso geral">
@@ -188,7 +188,7 @@ nav.tabs{grid-column:1;grid-row:2/span 7;flex-direction:column;position:sticky;t
 <div class="stat" data-go="produtos"><b id="nProd">–</b><span>Produtos</span></div>
 </section>
 
-<nav class="tabs" id="tabs" aria-label="Abas do painel"></nav>
+<nav class="tabs" id="tabs" aria-label="Abas do Comando"></nav>
 
 <div class="tools">
 <input type="search" id="q" placeholder="Procurar nesta aba…" aria-label="Procurar nesta aba">
@@ -209,7 +209,7 @@ nav.tabs{grid-column:1;grid-row:2/span 7;flex-direction:column;position:sticky;t
    status inicial: done = já concluído | curso = em curso | pending = a aprovar/decidir */
 const ITEMS=[
 /* ---------- APROVAR: decisões pendentes ---------- */
-{id:"pub-painel",tab:"aprovar",cat:"Painel",status:"pending",date:"30/12/2026",title:"Publicar este painel atualizado",detail:"Versão em abas pronta. Falta só publicar e confirmar no telemóvel."},
+{id:"pub-painel",tab:"aprovar",cat:"Comando",status:"pending",date:"30/12/2026",title:"Publicar este Comando atualizado",detail:"Versão em abas pronta. Falta só publicar e confirmar no telemóvel."},
 {id:"comentarios-5",tab:"aprovar",cat:"Redes",status:"pending",date:"30/12/2026",title:"Aprovar 5 comentários de valor",detail:"Comentários curtos com dados, preparados na monitorização de hoje. Nada publicado."},
 {id:"rascunhos-11",tab:"aprovar",cat:"Prospeção",status:"pending",date:"29/12/2026",title:"Decidir 11 rascunhos a agências",detail:"Casos em Lisboa, Porto, Funchal e Ponta Delgada, desvio médio de 46,1% face à mediana INE. Nada enviado."},
 {id:"links-comentarios",tab:"aprovar",cat:"Redes",status:"curso",date:"30/12/2026",title:"Links antigos passam para comentários",detail:"LinkedIn empresa, Facebook, Instagram e posts de venda MSc. Bloqueado no LinkedIn por login errado, 0 posts alterados."},
